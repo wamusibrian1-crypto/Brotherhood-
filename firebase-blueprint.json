@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "User": {
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "fullName": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "idNumber": { "type": "string", "maxLength": 50 },
+        "school": { "type": "string", "maxLength": 100 },
+        "nextOfKinName": { "type": "string", "maxLength": 100 },
+        "nextOfKinPhone": { "type": "string", "maxLength": 20 },
+        "role": { "type": "string", "enum": ["admin", "member"] },
+        "status": { "type": "string", "enum": ["pending", "active", "rejected"] },
+        "rejectionReason": { "type": "string" },
+        "createdAt": { "type": "number" }
+      }
+    },
+    "Settings": {
+      "properties": {
+        "airtelMerchantCode": { "type": "string" },
+        "membershipFee": { "type": "number" },
+        "interestRatePerMonth": { "type": "number" },
+        "serviceFeePercentage": { "type": "number" },
+        "maxLoanMultiplier": { "type": "number" },
+        "interestShareOption": { "type": "string", "enum": ["add_to_savings", "payout"] },
+        "groupName": { "type": "string" },
+        "contactPhone": { "type": "string" }
+      }
+    },
+    "Payment": {
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "type": { "type": "string", "enum": ["membership_fee", "savings_deposit", "loan_repayment", "emergency_contribution"] },
+        "amount": { "type": "number" },
+        "transactionId": { "type": "string" },
+        "proofUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "rejectionReason": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "approvedBy": { "type": "string" }
+      }
+    },
+    "Saving": {
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["deposit", "interest_share", "membership"] },
+        "referenceId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      }
+    },
+    "Loan": {
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "amount": { "type": "number" },
+        "purpose": { "type": "string" },
+        "repaymentPeriodMonths": { "type": "number" },
+        "principal": { "type": "number" },
+        "interestAccrued": { "type": "number" },
+        "amountRepaid": { "type": "number" },
+        "balance": { "type": "number" },
+        "dueDate": { "type": "number" },
+        "disbursementDate": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "active", "cleared", "overdue"] },
+        "createdAt": { "type": "number" },
+        "approvedBy": { "type": "string" }
+      }
+    },
+    "Emergency": {
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "beneficiary": { "type": "string" },
+        "description": { "type": "string" },
+        "targetAmount": { "type": "number" },
+        "raisedAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["open", "funded", "closed"] },
+        "payoutRecorded": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      }
+    },
+    "Notification": {
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      }
+    },
+    "AuditLog": {
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "paths": [
+      { "path": "/users/{userId}", "entity": "User" },
+      { "path": "/settings/{settingId}", "entity": "Settings" },
+      { "path": "/payments/{paymentId}", "entity": "Payment" },
+      { "path": "/savings/{savingId}", "entity": "Saving" },
+      { "path": "/loans/{loanId}", "entity": "Loan" },
+      { "path": "/emergencies/{emergencyId}", "entity": "Emergency" },
+      { "path": "/notifications/{notificationId}", "entity": "Notification" },
+      { "path": "/auditLogs/{logId}", "entity": "AuditLog" }
+    ]
+  }
+}

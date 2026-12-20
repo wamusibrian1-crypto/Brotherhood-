@@ -1,0 +1,6 @@
+{
+  "name": "Brotherhood Savings",
+  "description": "Mobile banking app for teachers' savings group with Firebase auth, Firestore, and Storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
